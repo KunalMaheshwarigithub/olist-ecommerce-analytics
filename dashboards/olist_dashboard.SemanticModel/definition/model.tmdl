@@ -1,0 +1,41 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Categories","Customers","Forecast","Calendar","Order Items","Orders","Products","Reviews","Sellers"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Categories
+ref table Customers
+ref table DateTableTemplate_e3c5c2ba-f427-488e-b904-b8b776caa3d4
+ref table LocalDateTable_b7f8952e-f372-4da3-b29a-bba4d78b7fe5
+ref table LocalDateTable_94d4d588-2087-4dac-abba-e529843fe334
+ref table LocalDateTable_42a01f68-ae62-4265-8abb-242ea0b66f02
+ref table LocalDateTable_6e6f361d-c9bf-45a6-9bfb-adf34ca8209f
+ref table Forecast
+ref table LocalDateTable_a4f32a86-5b1c-45e2-8a85-240d6fe3eb31
+ref table Calendar
+ref table 'Order Items'
+ref table LocalDateTable_43d26f24-ac5b-44da-87b3-1172e351df03
+ref table LocalDateTable_9b3c68bf-e621-445e-be03-563c67e8fc7c
+ref table Orders
+ref table LocalDateTable_a7af45a9-743c-4de6-9cdd-f1b91d5aff52
+ref table LocalDateTable_4824bce7-59fb-41f3-b5aa-33308ba52168
+ref table LocalDateTable_27d5d070-2a6b-4ceb-afc5-2e1212e1a3b1
+ref table LocalDateTable_4307cd46-f894-4d3d-988b-135aed0f739e
+ref table LocalDateTable_5cb66330-c62d-40d7-b02a-82b01f287c45
+ref table Products
+ref table Reviews
+ref table Sellers
+ref table 'Complaint Theme'
+
+ref cultureInfo en-US
+

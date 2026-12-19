@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "81c1bb28baccb555aa0a",
+  "position": {
+    "x": 20,
+    "y": 76,
+    "z": 1000,
+    "height": 64,
+    "width": 1880,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key insight   ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#257de0",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "97% of customers buy once, so retention is the lever, not acquisition. Loyal Repeaters are 2% of customers but are worth 3x the average 12-month CLV; 64% of the 3,691 retention targets are in SP.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "93k segmented customers. Personas = K-Means; 12-month CLV = BG/NBD + Gamma-Gamma, holdout-calibrated; retention targets = top decile of the repeat-purchase model.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5c5c5c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

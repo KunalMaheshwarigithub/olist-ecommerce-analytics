@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "fd712c1550d5a6c820ce",
+  "position": {
+    "x": 20,
+    "y": 76,
+    "z": 1000,
+    "height": 64,
+    "width": 1880,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to use   ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#257de0",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "One seller's orders, reviews and complaint mix. Reached from Delivery & reviews: right-click a flagged seller > Drill through > Seller detail.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Reviews are linked to the seller through the order ID. Use Back (top right) or Ctrl+click it in Desktop to return.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5c5c5c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

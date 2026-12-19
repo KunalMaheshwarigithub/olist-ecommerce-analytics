@@ -1,0 +1,133 @@
+table Forecast
+	lineageTag: d74ea827-c1b4-4eb0-b669-405f3944111b
+
+	measure 'Actual Orders' = SUM(Forecast[actual_orders])
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: aac3e094-e4a4-4112-ba77-2d6222349f19
+
+	measure 'Forecast Orders' = SUM(Forecast[forecast_orders])
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: f37ea2b4-2865-48bc-acf0-adb32bb6ca62
+
+	measure 'Forecast Lower' = SUM(Forecast[yhat_lower])
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 4cad5722-f00b-44d3-98c0-23913ac4d6d7
+
+	measure 'Forecast Upper' = SUM(Forecast[yhat_upper])
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: e47d345e-a9ba-49e8-b34b-3acb7d6a8bf5
+
+	measure Actual = CALCULATE([Actual Orders], KEEPFILTERS(Forecast[forecast_date] >= DATE(2018, 1, 1)))
+		formatString: #,0
+		displayFolder: Forecast chart
+		lineageTag: 36b63c3d-d2ce-433f-80fb-d3162b9f400b
+
+	measure 'Prophet forecast' = CALCULATE([Forecast Orders], KEEPFILTERS(Forecast[forecast_date] >= DATE(2018, 1, 1)))
+		formatString: #,0
+		displayFolder: Forecast chart
+		lineageTag: 42d5c2b9-de0d-4d51-9523-35b839a4c1e9
+
+	measure 'Lower 80%' = CALCULATE([Forecast Lower], KEEPFILTERS(Forecast[forecast_date] >= DATE(2018, 1, 1)))
+		formatString: #,0
+		displayFolder: Forecast chart
+		lineageTag: 637d07a2-8e36-46c5-b5da-8d05d97e77f3
+
+	measure 'Upper 80%' = CALCULATE([Forecast Upper], KEEPFILTERS(Forecast[forecast_date] >= DATE(2018, 1, 1)))
+		formatString: #,0
+		displayFolder: Forecast chart
+		lineageTag: 8dbbaf7a-9933-478f-983d-6bda37b9029c
+
+	measure 'Forecast Black Friday 2018' = CALCULATE([Forecast Orders], Forecast[forecast_date] = DATE(2018, 11, 23))
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: fef44fe9-5b3f-4d10-97bc-9ab45c28f418
+
+	measure 'Forecast Nov 2018' = CALCULATE([Forecast Orders], Forecast[forecast_date] >= DATE(2018, 11, 1), Forecast[forecast_date] <= DATE(2018, 11, 30))
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: f0346c88-0387-44ee-bb6b-4f0b48f413c5
+
+	measure 'Actual Nov 2017' = CALCULATE([Actual Orders], Forecast[forecast_date] >= DATE(2017, 11, 1), Forecast[forecast_date] <= DATE(2017, 11, 30))
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: 0c0ab8fc-98b0-4650-aaec-bbf2b0d9a115
+
+	column forecast_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dd279aa6-b7c6-4aa6-bf1f-b922a0ede383
+		summarizeBy: none
+		sourceColumn: forecast_date
+
+		variation Variation
+			isDefault
+			relationship: 09545526-f27c-48fd-8c82-3d18e92a485d
+			defaultHierarchy: LocalDateTable_a4f32a86-5b1c-45e2-8a85-240d6fe3eb31.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column actual_orders
+		dataType: double
+		lineageTag: da982647-07d8-43f6-8e14-f3c31487b198
+		summarizeBy: sum
+		sourceColumn: actual_orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column forecast_orders
+		dataType: double
+		lineageTag: 1aec9dc9-622e-4354-b0a9-2762607b3bbe
+		summarizeBy: sum
+		sourceColumn: forecast_orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yhat_lower
+		dataType: double
+		lineageTag: 225161a8-0273-4a9d-8672-641473f5f82e
+		summarizeBy: sum
+		sourceColumn: yhat_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yhat_upper
+		dataType: double
+		lineageTag: 44d22233-b2a0-4f3b-a6ee-b970f47ad981
+		summarizeBy: sum
+		sourceColumn: yhat_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column model
+		dataType: string
+		lineageTag: 64b55ee7-b8e8-4396-89b6-e53d1f76eb84
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Forecast = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "olist_analytics"),
+				    olist_bi_daily_forecast = Source{[Schema="olist_bi",Item="daily_forecast"]}[Data]
+				in
+				    olist_bi_daily_forecast
+
+	annotation PBI_ResultType = Table
+

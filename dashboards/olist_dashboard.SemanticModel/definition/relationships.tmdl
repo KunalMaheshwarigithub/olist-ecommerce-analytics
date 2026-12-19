@@ -1,0 +1,88 @@
+relationship 6e14135e-2f4e-452b-82e0-1d67a89fd72c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customers.first_order_date
+	toColumn: LocalDateTable_b7f8952e-f372-4da3-b29a-bba4d78b7fe5.Date
+
+relationship 24851f71-484b-4591-8a41-dafa7a5c0e36
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customers.last_order_date
+	toColumn: LocalDateTable_94d4d588-2087-4dac-abba-e529843fe334.Date
+
+relationship 75c5857f-e53f-4046-bdfc-e5d77722876c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customers.first_purchase
+	toColumn: LocalDateTable_42a01f68-ae62-4265-8abb-242ea0b66f02.Date
+
+relationship a0580a80-7605-4eba-86cf-64e5603af48f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customers.last_purchase
+	toColumn: LocalDateTable_6e6f361d-c9bf-45a6-9bfb-adf34ca8209f.Date
+
+relationship 09545526-f27c-48fd-8c82-3d18e92a485d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Forecast.forecast_date
+	toColumn: LocalDateTable_a4f32a86-5b1c-45e2-8a85-240d6fe3eb31.Date
+
+relationship 539af431-1095-44e8-8eff-c254d7d6f273
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Order Items'.shipping_limit_date
+	toColumn: LocalDateTable_43d26f24-ac5b-44da-87b3-1172e351df03.Date
+
+relationship be74f3eb-0f75-4d72-bc87-fb7ae1b093bf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Order Items'.order_purchase_timestamp
+	toColumn: LocalDateTable_9b3c68bf-e621-445e-be03-563c67e8fc7c.Date
+
+relationship b8680e3a-910e-4f6a-abb4-605bc03096ac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_purchase_timestamp
+	toColumn: LocalDateTable_a7af45a9-743c-4de6-9cdd-f1b91d5aff52.Date
+
+relationship da26bc99-060f-4f20-ab29-1ba86ae9b90f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_approved_at
+	toColumn: LocalDateTable_4824bce7-59fb-41f3-b5aa-33308ba52168.Date
+
+relationship 44ca37b3-4339-4efc-9617-f8463190965b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_delivered_carrier_date
+	toColumn: LocalDateTable_27d5d070-2a6b-4ceb-afc5-2e1212e1a3b1.Date
+
+relationship 42da849c-5e26-49de-82e7-e5761836774d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_delivered_customer_date
+	toColumn: LocalDateTable_4307cd46-f894-4d3d-988b-135aed0f739e.Date
+
+relationship fe054451-c664-4102-a531-62b795eed767
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_estimated_delivery_date
+	toColumn: LocalDateTable_5cb66330-c62d-40d7-b02a-82b01f287c45.Date
+
+relationship AutoDetected_7d1ff215-231d-4be0-948e-4d496e6f3f73
+	fromColumn: Products.category_key
+	toColumn: Categories.category_key
+
+relationship AutoDetected_9d38d541-a708-4221-87dc-b374e5288fac
+	fromColumn: Orders.customer_unique_id
+	toColumn: Customers.customer_unique_id
+
+relationship AutoDetected_0b7155f9-b091-431a-bd70-9520dcfe29ce
+	fromColumn: Orders.date_key
+	toColumn: Calendar.date_key
+
+relationship AutoDetected_60d21cd6-95a8-4051-9481-2b77f374c7f4
+	fromColumn: 'Order Items'.order_id
+	toColumn: Orders.order_id
+
+relationship AutoDetected_51a57dc9-ca05-4f6b-96a0-614845ea0d85
+	fromColumn: Reviews.order_id
+	toColumn: Orders.order_id
+
+relationship AutoDetected_a504c975-603a-4962-894a-3db8d8bc4b4b
+	fromColumn: 'Order Items'.product_id
+	toColumn: Products.product_id
+
+relationship AutoDetected_f8f409c0-31bf-4515-88a1-170a039f264e
+	fromColumn: 'Order Items'.seller_id
+	toColumn: Sellers.seller_id
+

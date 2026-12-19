@@ -1,0 +1,221 @@
+table Sellers
+	lineageTag: 5c1566f7-1595-4ff2-b730-65a33631f2b7
+
+	measure 'Sellers Scored' = CALCULATE(COUNTROWS(Sellers), NOT ISBLANK(Sellers[reviewed_orders]))
+		formatString: #,0
+		displayFolder: Sellers
+		lineageTag: 7befaaab-0e21-4132-bb49-557c6bfd19a4
+
+	measure 'Flagged Sellers' = CALCULATE(COUNTROWS(Sellers), Sellers[action] IN {"Review product listings / quality", "Review shipping & carrier"})
+		formatString: #,0
+		displayFolder: Sellers
+		lineageTag: 74644f96-9588-4849-8861-6d9a35ec7554
+
+	measure 'Seller Orders' = DISTINCTCOUNT('Order Items'[order_id])
+		formatString: #,0
+		displayFolder: Seller detail
+		lineageTag: 9e3151a9-3996-4175-856d-82c729d92c3d
+
+	measure 'Seller Revenue' = [Revenue]
+		formatString: \R\$\ #,0
+		displayFolder: Seller detail
+		lineageTag: 6a2043d2-80ea-40e8-b263-4befa0d0ec12
+
+	measure 'Seller Reviews' = CALCULATE([Total Reviews], TREATAS(VALUES('Order Items'[order_id]), Reviews[order_id]))
+		formatString: #,0
+		displayFolder: Seller detail
+		lineageTag: bdcc2fcf-1d51-4647-8cae-c6c3359bcce1
+
+	measure 'Seller Avg Review' = CALCULATE([Avg Review Score], TREATAS(VALUES('Order Items'[order_id]), Reviews[order_id]))
+		formatString: #,0.00
+		displayFolder: Seller detail
+		lineageTag: 0328252b-2051-4822-a1c5-1abae0f8354a
+
+	measure 'Seller Negative Text %' = CALCULATE([Negative Text %], TREATAS(VALUES('Order Items'[order_id]), Reviews[order_id]))
+		formatString: 0.0%
+		displayFolder: Seller detail
+		lineageTag: 03859db5-7bfb-47ca-9bf9-74a87771eeab
+
+	measure 'Seller Theme %' = CALCULATE([Theme Mention %], TREATAS(VALUES('Order Items'[order_id]), Reviews[order_id]))
+		formatString: 0.0%
+		displayFolder: Seller detail
+		lineageTag: d6bdbd96-6f3b-4616-9bae-47df204cac34
+
+	measure 'Seller Late %' = CALCULATE([Late %], TREATAS(VALUES('Order Items'[order_id]), Orders[order_id]))
+		formatString: 0.0%
+		displayFolder: Seller detail
+		lineageTag: bff6cf5a-7a9b-458b-a475-4bfd58d8ff27
+
+	measure 'Seller ID' = SELECTEDVALUE(Sellers[seller_id], "Several sellers")
+		displayFolder: Seller detail
+		lineageTag: f090b370-3e5a-49ca-bebb-948e8eb2842e
+
+	measure 'Seller Location' = SELECTEDVALUE(Sellers[seller_city], "-") & ", " & SELECTEDVALUE(Sellers[seller_state], "-")
+		displayFolder: Seller detail
+		lineageTag: 1118080d-453a-468a-91d6-75170d654a51
+
+	measure 'Seller Primary Issue' = SELECTEDVALUE(Sellers[primary_issue], "-")
+		displayFolder: Seller detail
+		lineageTag: 1b15d098-e23d-4c19-98b5-6d44d6b216ca
+
+	measure 'Seller Action' = SELECTEDVALUE(Sellers[action], "-")
+		displayFolder: Seller detail
+		lineageTag: d3b160f4-cfc9-476d-8fce-54ee513ad9f9
+
+	column seller_id
+		dataType: string
+		lineageTag: abffedb5-aee0-40e7-8cc8-aab513507f71
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 72006078-d6bc-49b3-8c72-3918ae4b87fa
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 304fbeee-58a4-44eb-b95a-f7e1d9400a5e
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 2abd954b-1a65-4f91-b706-3d23f63f4de3
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		isHidden
+		lineageTag: 47850ffe-72a5-45a6-ba28-fb85285f9e10
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lng
+		dataType: double
+		isHidden
+		lineageTag: 70029879-31d6-4f65-b602-91e498160a26
+		summarizeBy: none
+		sourceColumn: lng
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reviewed_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 08dfada3-a36f-4673-b5f5-cb5b9b62fa06
+		summarizeBy: none
+		sourceColumn: reviewed_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_stars
+		dataType: double
+		lineageTag: 263f4250-272d-4621-b932-550223c2aae2
+		summarizeBy: none
+		sourceColumn: avg_stars
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_negative
+		dataType: double
+		lineageTag: 1b566524-e7a0-48af-b5cb-6c479fb29038
+		summarizeBy: none
+		sourceColumn: pct_negative
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_late
+		dataType: double
+		lineageTag: aeb39d29-26b0-41b9-b4f2-31adcee1a02b
+		summarizeBy: none
+		sourceColumn: pct_late
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_sentiment
+		dataType: double
+		lineageTag: 91e940af-8ce4-4e4c-b4bd-ceedbe44a871
+		summarizeBy: none
+		sourceColumn: avg_sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_product
+		dataType: double
+		lineageTag: d3a0d72d-a8a3-467d-a861-17854691c2c9
+		summarizeBy: none
+		sourceColumn: pct_product
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pct_logistics
+		dataType: double
+		lineageTag: 6a7a24a1-f4b3-4047-a381-f94c94193219
+		summarizeBy: none
+		sourceColumn: pct_logistics
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primary_issue
+		dataType: string
+		lineageTag: 13a8ec03-006d-4f25-be08-7266a3178517
+		summarizeBy: none
+		sourceColumn: primary_issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 16d4bb89-3c5a-46a6-b456-863b8a18525f
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_short = LEFT(Sellers[seller_id], 8)
+		dataType: string
+		lineageTag: 14c8fac2-8370-4ae3-9a04-29f20db6992d
+		summarizeBy: none
+
+	partition Sellers = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "olist_analytics"),
+				    olist_bi_seller_360 = Source{[Schema="olist_bi",Item="seller_360"]}[Data]
+				in
+				    olist_bi_seller_360
+
+	annotation PBI_ResultType = Table
+

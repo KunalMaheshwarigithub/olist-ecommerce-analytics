@@ -1,0 +1,269 @@
+table Reviews
+	lineageTag: d004d075-7f07-4e9f-be37-fdee1cf9eae7
+
+	measure 'Total Reviews' = COUNTROWS(Reviews)
+		formatString: #,0
+		displayFolder: Reviews
+		lineageTag: a6cd1297-4c28-4a2a-b208-a0da8c71bc94
+
+	measure 'Avg Review Score' = AVERAGE(Reviews[review_score])
+		formatString: #,0.00
+		displayFolder: Reviews
+		lineageTag: 0d0b765b-b4a8-4dc7-a3a0-b7bbe6eb1d22
+
+	measure '1-2 Star %' = DIVIDE(CALCULATE([Total Reviews], Reviews[review_score] <= 2), [Total Reviews])
+		formatString: 0.0%
+		displayFolder: Reviews
+		lineageTag: 448381cf-12da-46f2-8d04-6f08875ef7a4
+
+	measure 'Reviews with Text' = CALCULATE([Total Reviews], Reviews[has_text] = 1)
+		formatString: #,0
+		displayFolder: Reviews
+		lineageTag: e88e58ff-96ab-4c42-ac3d-1937dcc209b8
+
+	measure 'Negative Text %' = DIVIDE(CALCULATE([Total Reviews], Reviews[sentiment] = "negative"), [Reviews with Text])
+		formatString: 0.0%
+		displayFolder: Reviews
+		lineageTag: 21a7676f-81f4-437c-a9ba-58f3d98d2f33
+
+	measure 'Not received %' = DIVIDE(SUM(Reviews[t_not_received]), [Reviews with Text])
+		formatString: 0.0%
+		displayFolder: Complaint themes
+		lineageTag: c91d26a3-bfac-40b8-877a-cb44ada035ab
+
+	measure 'Late delivery %' = DIVIDE(SUM(Reviews[t_late]), [Reviews with Text])
+		formatString: 0.0%
+		displayFolder: Complaint themes
+		lineageTag: d6f32b32-4202-47b9-9598-64b7bfc66c0d
+
+	measure 'Missing / partial %' = DIVIDE(SUM(Reviews[t_missing_partial]), [Reviews with Text])
+		formatString: 0.0%
+		displayFolder: Complaint themes
+		lineageTag: 4d54a302-0075-4a20-bcbe-660d8ed522ac
+
+	measure 'Damaged / defect %' = DIVIDE(SUM(Reviews[t_damaged_defect]), [Reviews with Text])
+		formatString: 0.0%
+		displayFolder: Complaint themes
+		lineageTag: 3d488b9f-3df1-462b-8d8d-5d101a04a052
+
+	measure 'Quality %' = DIVIDE(SUM(Reviews[t_quality]), [Reviews with Text])
+		formatString: 0.0%
+		displayFolder: Complaint themes
+		lineageTag: 7794750f-c806-477a-88f6-b212e64be1dc
+
+	measure 'Wrong item %' = DIVIDE(SUM(Reviews[t_wrong_item]), [Reviews with Text])
+		formatString: 0.0%
+		displayFolder: Complaint themes
+		lineageTag: 0b36532b-f3ac-42ac-9c3d-71d942505957
+
+	measure 'Service %' = DIVIDE(SUM(Reviews[t_service]), [Reviews with Text])
+		formatString: 0.0%
+		displayFolder: Complaint themes
+		lineageTag: 6f1c8673-ba32-4755-845f-cd11cdef52da
+
+	measure 'Refund / return %' = DIVIDE(SUM(Reviews[t_refund_return]), [Reviews with Text])
+		formatString: 0.0%
+		displayFolder: Complaint themes
+		lineageTag: 05a0ea85-0661-4e93-8b8b-b0051f482711
+
+	measure 'Theme Mention %' = SWITCH(SELECTEDVALUE('Complaint Theme'[Theme]), "Not received", [Not received %], "Late delivery", [Late delivery %], "Missing / partial", [Missing / partial %], "Damaged / defect", [Damaged / defect %], "Quality", [Quality %], "Wrong item", [Wrong item %], "Service", [Service %], "Refund / return", [Refund / return %])
+		formatString: 0.0%
+		displayFolder: Complaint themes
+		lineageTag: dc1864aa-6564-479c-9bed-97519b28daee
+
+	column review_id
+		dataType: string
+		isHidden
+		lineageTag: e2924e94-13cf-437e-b462-e581d05c8da4
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: 65465319-21e2-43d2-a47d-a2866fc22aa7
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: 33203fd3-74dd-4075-b657-591d971c252d
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: e47b623e-dca4-43b2-9ce6-97d2db0f0271
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_text
+		dataType: int64
+		formatString: 0
+		lineageTag: a9ba2336-cae7-46e9-9c80-7f5efbde3803
+		summarizeBy: sum
+		sourceColumn: has_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentiment
+		dataType: string
+		lineageTag: c6a8048f-3b30-41cf-93ae-47cc4d68fc6a
+		summarizeBy: none
+		sourceColumn: sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column sent_score
+		dataType: double
+		lineageTag: 194d321b-4692-4b77-b8a7-c50df31f2a23
+		summarizeBy: sum
+		sourceColumn: sent_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_neg
+		dataType: double
+		isHidden
+		lineageTag: 30a8589a-a860-47a2-b130-ae112842bf1d
+		summarizeBy: sum
+		sourceColumn: p_neg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_neu
+		dataType: double
+		isHidden
+		lineageTag: 95786cc8-3574-46de-853e-097121afbb9d
+		summarizeBy: sum
+		sourceColumn: p_neu
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p_pos
+		dataType: double
+		isHidden
+		lineageTag: 66e74d6f-b642-4c8a-a9a7-b6e8c8233b1a
+		summarizeBy: sum
+		sourceColumn: p_pos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column persona
+		dataType: string
+		isHidden
+		lineageTag: f2c01e48-c1e1-4be7-b10a-6db003109ea6
+		summarizeBy: none
+		sourceColumn: persona
+
+		annotation SummarizationSetBy = Automatic
+
+	column t_not_received
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 241541c7-bacc-41eb-833a-94fc6acdf62a
+		summarizeBy: sum
+		sourceColumn: t_not_received
+
+		annotation SummarizationSetBy = Automatic
+
+	column t_late
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6aa36d5-0d9d-4500-af26-0e1efc3de1dd
+		summarizeBy: sum
+		sourceColumn: t_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column t_missing_partial
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8b6243d6-ac95-4fe0-9e60-ed166558922b
+		summarizeBy: sum
+		sourceColumn: t_missing_partial
+
+		annotation SummarizationSetBy = Automatic
+
+	column t_wrong_item
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: da882498-84f9-4892-990f-54691f6191e2
+		summarizeBy: sum
+		sourceColumn: t_wrong_item
+
+		annotation SummarizationSetBy = Automatic
+
+	column t_damaged_defect
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9ad43bc2-4f4e-4af1-8f14-2fb2e8cb2d06
+		summarizeBy: sum
+		sourceColumn: t_damaged_defect
+
+		annotation SummarizationSetBy = Automatic
+
+	column t_quality
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 463125fb-1332-49c7-83da-bd89cf9ac34b
+		summarizeBy: sum
+		sourceColumn: t_quality
+
+		annotation SummarizationSetBy = Automatic
+
+	column t_service
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1daa36f0-03fb-4af9-9fe0-b6cc4c00a1fa
+		summarizeBy: sum
+		sourceColumn: t_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column t_refund_return
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 211818a2-85c0-486b-bc71-b2e0aa70f9b9
+		summarizeBy: sum
+		sourceColumn: t_refund_return
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reviews = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "olist_analytics"),
+				    olist_bi_reviews = Source{[Schema="olist_bi",Item="reviews"]}[Data]
+				in
+				    olist_bi_reviews
+
+	annotation PBI_ResultType = Table
+

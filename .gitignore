@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets: never commit
+.env
+*.env
+.streamlit/secrets.toml
+
+# Data: rebuild from the Kaggle notebooks (app/data snapshots ARE committed)
+data/raw/
+data/processed/
+data/outputs/
+models/*
+!models/.gitkeep
+
+# Power BI: the .pbix is a 48 MB binary; the .pbip project is the source
+*.pbix
+dashboards/**/.pbi/cache.abf
+dashboards/**/.pbi/localSettings.json
+
+# Editors / OS
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

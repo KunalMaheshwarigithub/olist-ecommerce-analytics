@@ -1,0 +1,354 @@
+table Customers
+	lineageTag: 5cc80874-ee7c-4e1d-84c9-7d5191e35c1a
+
+	measure 'Total Customers' = COUNTROWS(Customers)
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 1b468a97-5971-47b2-a58e-7d9fc44d530e
+
+	measure 'Repeat Customer %' = AVERAGE(Customers[is_repeat])
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 90f66b67-b861-43df-94d2-07256d68ecdb
+
+	measure 'Avg Lifetime Spend' = AVERAGE(Customers[lifetime_spend])
+		formatString: \R\$\ #,0.00
+		displayFolder: Customers
+		lineageTag: fc7dbfb1-75a7-4ed6-bd70-d56cb46306e4
+
+	measure 'CLV 12m (calibrated)' = SUM(Customers[clv_12m_calibrated])
+		formatString: \R\$\ #,0
+		displayFolder: Customers
+		lineageTag: 1fb4a7ce-6f74-4122-b60e-83f1674c9859
+
+	measure 'Avg CLV 12m' = AVERAGE(Customers[clv_12m_calibrated])
+		formatString: \R\$\ #,0.00
+		displayFolder: Customers
+		lineageTag: e679798c-b288-4061-a4e6-b07c98dd09fe
+
+	measure 'Retention Targets' = CALCULATE([Total Customers], Customers[retention_target] = 1)
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 2660cfce-64c7-4dfe-ae10-f2f55eee4d09
+
+	measure 'Retention Targets (top 10 states)' = VAR r = RANKX(ALLSELECTED(Customers[customer_state]), [Retention Targets]) RETURN IF(r <= 10, [Retention Targets])
+		formatString: #,0
+		displayFolder: Top 10 states
+		lineageTag: 30a26d97-559e-46a1-beaa-65898c23273d
+
+	measure 'Selected State' = SELECTEDVALUE(Customers[customer_state], "All states")
+		displayFolder: Tooltip
+		lineageTag: 2d7d35e5-02c7-435f-b3de-3f12d8ef387d
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 13e2bb22-02d0-408f-881b-3bd924aa108d
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d95f2a7-9be5-431e-9675-1b20d9d0e9a0
+		summarizeBy: sum
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: f3d12a6b-fea9-44d6-8075-0c72bd12302c
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 079ebdcd-1903-48f9-8de5-230cd639d9fa
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 86ca81de-f652-4922-80aa-be82c91ceb7b
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		variation Variation
+			isDefault
+			relationship: 6e14135e-2f4e-452b-82e0-1d67a89fd72c
+			defaultHierarchy: LocalDateTable_b7f8952e-f372-4da3-b29a-bba4d78b7fe5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_order_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fa53db95-f33c-4906-ab67-1d32ba46f820
+		summarizeBy: none
+		sourceColumn: last_order_date
+
+		variation Variation
+			isDefault
+			relationship: 24851f71-484b-4591-8a41-dafa7a5c0e36
+			defaultHierarchy: LocalDateTable_94d4d588-2087-4dac-abba-e529843fe334.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: ff577a4d-84cc-4f44-b587-a7370dbc879f
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column lat
+		dataType: double
+		isHidden
+		lineageTag: 78a8ffe7-25a8-45c3-b317-308b1f9c841e
+		summarizeBy: sum
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lng
+		dataType: double
+		isHidden
+		lineageTag: 2288fe25-a49f-4a51-a2ba-ffa4976c30c9
+		summarizeBy: sum
+		sourceColumn: lng
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_repeat
+		dataType: int64
+		formatString: 0
+		lineageTag: 09571ec2-bab7-4988-a338-01223bcfeeee
+		summarizeBy: sum
+		sourceColumn: is_repeat
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_purchase
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f9f19d1f-6ec0-4941-a003-edd158a86ad2
+		summarizeBy: none
+		sourceColumn: first_purchase
+
+		variation Variation
+			isDefault
+			relationship: 75c5857f-e53f-4046-bdfc-e5d77722876c
+			defaultHierarchy: LocalDateTable_42a01f68-ae62-4265-8abb-242ea0b66f02.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_purchase
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ebe29db8-6a19-490a-b323-9346949a22e8
+		summarizeBy: none
+		sourceColumn: last_purchase
+
+		variation Variation
+			isDefault
+			relationship: a0580a80-7605-4eba-86cf-64e5603af48f
+			defaultHierarchy: LocalDateTable_6e6f361d-c9bf-45a6-9bfb-adf34ca8209f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 38889a42-f228-499d-9008-5e599301d323
+		summarizeBy: sum
+		sourceColumn: recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column visits
+		dataType: int64
+		formatString: 0
+		lineageTag: 06b0b664-4b32-4ea5-b7ea-16599753d224
+		summarizeBy: sum
+		sourceColumn: visits
+
+		annotation SummarizationSetBy = Automatic
+
+	column lifetime_spend
+		dataType: double
+		lineageTag: 199fb9ba-d717-4d8a-81c9-ae26e38796b1
+		summarizeBy: sum
+		sourceColumn: lifetime_spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_order_value
+		dataType: double
+		lineageTag: e4ad48ee-993d-428b-92e0-c8e3b1918bf8
+		summarizeBy: sum
+		sourceColumn: avg_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_review
+		dataType: double
+		lineageTag: a4d3f6be-eefc-4e19-95d1-89a48497fd29
+		summarizeBy: sum
+		sourceColumn: avg_review
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_share
+		dataType: double
+		lineageTag: 760f21a9-880e-4646-8006-5d74f5217e1c
+		summarizeBy: sum
+		sourceColumn: late_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_installments
+		dataType: double
+		lineageTag: 44babbb1-e7fe-4dc2-aa7b-21217156d205
+		summarizeBy: sum
+		sourceColumn: avg_installments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rfm_segment
+		dataType: string
+		lineageTag: bbb8841a-5e2b-425d-91dd-6820db44368b
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column persona
+		dataType: string
+		lineageTag: 4efcf9e3-5b4b-469c-b637-2f7be3717745
+		summarizeBy: none
+		sourceColumn: persona
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: 64df4301-2e40-4f52-a9c0-3871c0bedffd
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column prob_alive
+		dataType: double
+		lineageTag: 82e1ddd2-c13e-4f15-b0db-7deedd00f0c0
+		summarizeBy: sum
+		sourceColumn: prob_alive
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exp_purchases_12m
+		dataType: double
+		lineageTag: a01e664d-e363-4c35-86b0-43cbf3ad818a
+		summarizeBy: sum
+		sourceColumn: exp_purchases_12m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column clv_12m
+		dataType: double
+		lineageTag: dabf1476-4cb2-462a-a49e-aeaf526af48f
+		summarizeBy: sum
+		sourceColumn: clv_12m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column clv_12m_calibrated
+		dataType: double
+		lineageTag: 1f18e7c5-2272-4d99-bc4f-a336f543633e
+		summarizeBy: sum
+		sourceColumn: clv_12m_calibrated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column clv_decile
+		dataType: int64
+		formatString: 0
+		lineageTag: cf4e51f2-ea1d-49e2-a917-0cac82c76c3e
+		summarizeBy: sum
+		sourceColumn: clv_decile
+
+		annotation SummarizationSetBy = Automatic
+
+	column repeat_score
+		dataType: double
+		lineageTag: 8e60fd61-683e-4b8c-9fbb-252b3051bbb8
+		summarizeBy: sum
+		sourceColumn: repeat_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repeat_decile
+		dataType: double
+		lineageTag: 62b6973e-579d-4e59-85f2-5b1cbbff2ed5
+		summarizeBy: sum
+		sourceColumn: repeat_decile
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column retention_target
+		dataType: double
+		lineageTag: 34f4e449-c6b6-46a4-8898-0b9f0ab184f2
+		summarizeBy: sum
+		sourceColumn: retention_target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "olist_analytics"),
+				    olist_bi_customer_360 = Source{[Schema="olist_bi",Item="customer_360"]}[Data]
+				in
+				    olist_bi_customer_360
+
+	annotation PBI_ResultType = Table
+

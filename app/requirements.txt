@@ -1,0 +1,5 @@
+# Minimal dependencies for Streamlit Community Cloud (reads app/data/*.parquet only)
+streamlit>=1.50
+plotly>=6.0
+pandas>=2.2
+pyarrow>=15

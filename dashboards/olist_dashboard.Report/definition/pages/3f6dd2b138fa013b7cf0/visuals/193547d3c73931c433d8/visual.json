@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "193547d3c73931c433d8",
+  "position": {
+    "x": 20,
+    "y": 76,
+    "z": 1000,
+    "height": 64,
+    "width": 1880,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key insight   ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#257de0",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Logistics, not product, drives bad reviews: 'not received' and 'late' are the top two complaints, and the average score fell below 3.8 in Mar 2018, the month late deliveries hit 21%.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sentiment = XLM-R on 42k review texts; themes = Portuguese keyword taxonomy. Right-click a flagged seller > Drill through > Seller detail.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5c5c5c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

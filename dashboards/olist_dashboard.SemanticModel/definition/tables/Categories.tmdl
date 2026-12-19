@@ -1,0 +1,95 @@
+table Categories
+	lineageTag: abdb0376-a99b-472a-9b40-38b73af2e075
+
+	measure 'Category Revenue 2018' = SUM(Categories[revenue_2018])
+		formatString: \R\$\ #,0
+		displayFolder: Inventory
+		lineageTag: 17f132f1-526c-46c7-af25-47268ca215e5
+
+	measure 'Revenue 2018 (R$ K)' = DIVIDE([Category Revenue 2018], 1000)
+		formatString: #,0.0
+		displayFolder: Inventory
+		lineageTag: 35e462ff-a1e2-450b-8121-470f22f0625e
+
+	measure 'AX Categories' = CALCULATE(COUNTROWS(Categories), Categories[abc_xyz] = "AX")
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: d54e47d7-1568-4f3b-a96d-5f8e36962713
+
+	measure 'AX Revenue Share %' = DIVIDE(CALCULATE([Category Revenue 2018], Categories[abc_xyz] = "AX"), CALCULATE([Category Revenue 2018], ALL(Categories)))
+		formatString: 0.0%
+		displayFolder: Inventory
+		lineageTag: 01ef6e3c-59ca-4515-b92a-c7781a22b7ec
+
+	column category_key
+		dataType: string
+		lineageTag: eba9f9ae-70c1-4648-96e1-bc01bdbba079
+		summarizeBy: none
+		sourceColumn: category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_2018
+		dataType: double
+		lineageTag: cb836e23-4d2d-4073-a443-0156b4bc3b4b
+		summarizeBy: none
+		sourceColumn: revenue_2018
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column units_2018
+		dataType: int64
+		formatString: 0
+		lineageTag: 25f27889-fe30-4634-bae1-149e6698783e
+		summarizeBy: none
+		sourceColumn: units_2018
+
+		annotation SummarizationSetBy = Automatic
+
+	column cv_weekly
+		dataType: double
+		lineageTag: e128af2f-9562-4bce-8fda-0030371a7d5b
+		summarizeBy: none
+		sourceColumn: cv_weekly
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column abc
+		dataType: string
+		lineageTag: b71a4cd1-fd06-4b40-a8e1-8986def77edb
+		summarizeBy: none
+		sourceColumn: abc
+
+		annotation SummarizationSetBy = Automatic
+
+	column xyz
+		dataType: string
+		lineageTag: cbfa1f23-a4fc-4c8e-bcd0-8283750e25e2
+		summarizeBy: none
+		sourceColumn: xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc_xyz
+		dataType: string
+		lineageTag: fbe5a174-99f3-460e-8557-102359ea2165
+		summarizeBy: none
+		sourceColumn: abc_xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Categories = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "olist_analytics"),
+				    olist_bi_category = Source{[Schema="olist_bi",Item="category"]}[Data]
+				in
+				    olist_bi_category
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,179 @@
+table 'Order Items'
+	lineageTag: 902788a0-0dac-4165-9374-d257ef479399
+
+	measure Revenue = SUM('Order Items'[item_total])
+		formatString: \R\$\ #,0
+		displayFolder: Sales
+		lineageTag: 1913fe36-a988-4700-a2ec-f022ed55630d
+
+	measure 'Revenue (top 15 categories)' = VAR r = RANKX(ALLSELECTED(Products[category]), [Revenue]) RETURN IF(r <= 15, [Revenue])
+		formatString: \R\$\ #,0
+		displayFolder: Sales
+		lineageTag: ec4f954d-ee35-4c62-a46b-f487aa6a96bd
+
+	measure 'Revenue (top 10 states)' = VAR r = RANKX(ALLSELECTED(Customers[customer_state]), [Revenue]) RETURN IF(r <= 10, [Revenue])
+		formatString: \R\$\ #,0
+		displayFolder: Top 10 states
+		lineageTag: efdcfcab-caaa-4f23-b2a0-1e2dcf0d1cf1
+
+	measure 'Items Sold' = COUNTROWS('Order Items')
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 266f1ca5-a9f9-4a44-ade8-1a41dc0420aa
+
+	measure AOV = DIVIDE([Revenue], [Total Orders])
+		formatString: \R\$\ #,0.00
+		displayFolder: Sales
+		lineageTag: f02b957e-851f-4e9a-976c-4709bdf4e852
+
+	measure 'Freight Share %' = DIVIDE(SUM('Order Items'[freight_value]), [Revenue])
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 5c93669d-4fef-4524-80ea-d657d6de64e6
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: bd97de11-34b6-4baf-ab53-0d9700cd8efe
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 761ad87c-b07d-4cc8-9339-bb59438ea9fc
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 3aeb2e72-62c3-4e9c-b4e3-59cbdabddeff
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		isHidden
+		lineageTag: 2d22ffe2-294b-4bf6-8769-8d06edace086
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 2046aeeb-2f83-436c-8049-0ad254a2a60e
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		variation Variation
+			isDefault
+			relationship: 539af431-1095-44e8-8eff-c254d7d6f273
+			defaultHierarchy: LocalDateTable_43d26f24-ac5b-44da-87b3-1172e351df03.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: 490ce749-48c6-4226-a10a-a7c39c4edfaa
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: c080ce58-a5af-46ad-a3de-a799adb71461
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: 76d6d944-9e48-4051-a74b-081f4b9c312c
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		isHidden
+		lineageTag: 472ba110-9bc3-4c31-8f26-4982c3472f18
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 46431741-1a32-4d78-b50e-3e45977b91aa
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: be74f3eb-0f75-4d72-bc87-fb7ae1b093bf
+			defaultHierarchy: LocalDateTable_9b3c68bf-e621-445e-be03-563c67e8fc7c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd5c6fd0-8b54-48e1-9d4c-ff781893cd23
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_analysis_window
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 57f61e68-43ad-4ecd-8ba0-97fefd75eed6
+		summarizeBy: sum
+		sourceColumn: in_analysis_window
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_total
+		dataType: double
+		lineageTag: 3389610b-4d7e-4b86-a68d-5a298573b8af
+		summarizeBy: sum
+		sourceColumn: item_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Order Items' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "olist_analytics"),
+				    olist_bi_order_items = Source{[Schema="olist_bi",Item="order_items"]}[Data]
+				in
+				    olist_bi_order_items
+
+	annotation PBI_ResultType = Table
+

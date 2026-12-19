@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "81d2220d1c5ce28024e9",
+  "position": {
+    "x": 20,
+    "y": 76,
+    "z": 1000,
+    "height": 64,
+    "width": 1880,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key insight   ",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#257de0",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Black Friday 2018 is forecast at about 1,473 orders in one day, about 5x a normal day: plan capacity for 1,250-1,500. 15 stable, high-revenue (AX) categories make up 75.5% of 2018 revenue.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#191919"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Prophet v2 (test WAPE 17.6% vs 23.4% seasonal-naive), 99 days past Aug 2018. ABC = share of 2018 revenue, XYZ = weekly demand variability (CV). 99.8% of SKUs are erratic, so plan at category level.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5c5c5c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+table 'Complaint Theme'
+	lineageTag: 6477371d-ae5e-4bf8-9076-dc3ac86ba2fb
+
+	column Theme
+		dataType: string
+		lineageTag: dad30546-f852-4313-a7a3-6a3ce08bed19
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Theme]
+
+	partition 'Complaint Theme' = calculated
+		mode: import
+		source = DATATABLE("Theme", STRING, {{"Not received"}, {"Late delivery"}, {"Missing / partial"}, {"Damaged / defect"}, {"Quality"}, {"Wrong item"}, {"Service"}, {"Refund / return"}})
+

@@ -1,0 +1,339 @@
+table Orders
+	lineageTag: fe94ba89-5d52-4be5-a97e-90d811552bde
+
+	measure 'Total Orders' = COUNTROWS(Orders)
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 48627155-6e73-4299-b432-84e3625a65d0
+
+	measure 'Ordering Customers' = DISTINCTCOUNT(Orders[customer_unique_id])
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 73d1ec43-c745-4df6-bf25-e51d87925de2
+
+	measure 'Delivered Orders' = CALCULATE([Total Orders], Orders[is_delivered] = 1)
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: e9303b7a-3312-4b02-a582-aab6729cff0f
+
+	measure 'Late Orders' = CALCULATE([Total Orders], Orders[is_late] = 1)
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: c30c0485-eac2-40a8-8b96-83837947c2c8
+
+	measure 'Late %' = DIVIDE([Late Orders], [Delivered Orders])
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: 4fc9b905-c6df-4fd1-bc90-9a64c8a9b22e
+
+	measure 'Avg Delivery Days' = AVERAGE(Orders[delivery_days])
+		formatString: #,0.0
+		displayFolder: Delivery
+		lineageTag: bd610efa-7033-49d3-a35d-7a4d6917f656
+
+	measure 'Avg Days vs Estimate' = AVERAGE(Orders[delay_days])
+		formatString: #,0.0
+		displayFolder: Delivery
+		lineageTag: 680c52ed-0e12-4b23-82d9-ec08094bc714
+
+	measure 'Late % (top 10 states)' = VAR r = RANKX(ALLSELECTED(Customers[customer_state]), [Late %]) RETURN IF(r <= 10, [Late %])
+		formatString: 0.0%
+		displayFolder: Top 10 states
+		lineageTag: 30c664a2-9f73-4a2a-bde5-861716af90d4
+
+	column order_id
+		dataType: string
+		lineageTag: 9b1151fa-edf0-48d1-8658-a7ae71b90ce6
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 0554a92e-433c-441f-9136-29fa6d8664ed
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 46d58763-e777-488c-8e12-d9d465d8bf70
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9de144c8-221a-4a0a-ba64-6d33cf20ef73
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: b8680e3a-910e-4f6a-abb4-605bc03096ac
+			defaultHierarchy: LocalDateTable_a7af45a9-743c-4de6-9cdd-f1b91d5aff52.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9cfc7ed8-466e-4830-bf9a-102f4af73af5
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: da26bc99-060f-4f20-ab29-1ba86ae9b90f
+			defaultHierarchy: LocalDateTable_4824bce7-59fb-41f3-b5aa-33308ba52168.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6f7e9776-e703-4f2d-8da9-0e3eb156d3a2
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: 44ca37b3-4339-4efc-9617-f8463190965b
+			defaultHierarchy: LocalDateTable_27d5d070-2a6b-4ceb-afc5-2e1212e1a3b1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 93062d3c-36f2-4e17-84a8-3afe831e48bb
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 42da849c-5e26-49de-82e7-e5761836774d
+			defaultHierarchy: LocalDateTable_4307cd46-f894-4d3d-988b-135aed0f739e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 94d9d749-f630-4154-b750-9bdca4cc6961
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: fe054451-c664-4102-a531-62b795eed767
+			defaultHierarchy: LocalDateTable_5cb66330-c62d-40d7-b02a-82b01f287c45.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: f66d2dfd-049e-45ac-9f4d-d43af2d51ea0
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: double
+		lineageTag: 84bf63a2-c2f7-40e8-90a7-4da4d208ccda
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estimated_days
+		dataType: double
+		lineageTag: cde6c325-9733-415b-bcac-2f6aeffe28c6
+		summarizeBy: sum
+		sourceColumn: estimated_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delay_days
+		dataType: double
+		lineageTag: f59c4903-3c5b-4f7c-988b-4352f46277d9
+		summarizeBy: sum
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column approval_hours
+		dataType: double
+		lineageTag: 682c7b73-f1cd-47da-875b-272ae0c384e5
+		summarizeBy: sum
+		sourceColumn: approval_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_delivered
+		dataType: int64
+		formatString: 0
+		lineageTag: 147d0290-9544-40a3-8a5d-b2545d56bf9c
+		summarizeBy: sum
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 131a40cd-81b7-4b86-bba7-277e4eff9645
+		summarizeBy: sum
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d35b1ba7-f66a-4330-873b-0c255e110a2a
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_analysis_window
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4db61603-3ed3-44dd-a50f-4d86fd7a3929
+		summarizeBy: sum
+		sourceColumn: in_analysis_window
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_timestamp_issue
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4cff7247-199e-4539-9399-425665079cef
+		summarizeBy: sum
+		sourceColumn: dq_timestamp_issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_items
+		dataType: int64
+		formatString: 0
+		lineageTag: 955abf50-b22d-4e58-86bc-ab1c100d55f7
+		summarizeBy: sum
+		sourceColumn: n_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_sellers
+		dataType: int64
+		formatString: 0
+		lineageTag: 713c09d8-f11a-4d12-94ef-bcb6e0ae21b7
+		summarizeBy: sum
+		sourceColumn: n_sellers
+
+		annotation SummarizationSetBy = Automatic
+
+	column items_value
+		dataType: double
+		lineageTag: 15bd0744-0fc5-4982-9196-38c8acf638e9
+		summarizeBy: sum
+		sourceColumn: items_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: 65f4da79-f831-4285-bff6-72211c67a56a
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_value
+		dataType: double
+		lineageTag: 266aeeae-5650-4923-87c0-1839d68c1689
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_payments
+		dataType: int64
+		formatString: 0
+		lineageTag: b5c73209-fa13-44f5-a56c-176bd45a1bd7
+		summarizeBy: sum
+		sourceColumn: n_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: c34fb29f-c0ec-449c-be6e-609f19e8ddc6
+		summarizeBy: sum
+		sourceColumn: max_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_payment_type
+		dataType: string
+		lineageTag: 0177eb39-00cc-4c13-bc99-380df95bb5a3
+		summarizeBy: none
+		sourceColumn: main_payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: aa28e227-9fdd-43ea-93b3-52d1d2073d6d
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_items
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9e5b312b-7608-4421-ab90-08ce76778f17
+		summarizeBy: sum
+		sourceColumn: has_items
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "olist_analytics"),
+				    olist_bi_orders = Source{[Schema="olist_bi",Item="orders"]}[Data]
+				in
+				    olist_bi_orders
+
+	annotation PBI_ResultType = Table
+
