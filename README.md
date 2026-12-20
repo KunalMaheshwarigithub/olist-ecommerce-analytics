@@ -42,13 +42,13 @@ The laptop has 8 GB of RAM, so the notebooks (ETL, clustering, CLV, forecasting,
 
 | Phase | What | Where |
 |---|---|---|
-| 0 | Setup and data audit (nulls, keys, date ranges, duplicates) | Kaggle notebook 01 |
-| 1 | ETL to a star schema (4 dimensions, 4 facts) and load into PostgreSQL | notebook 02, `sql/01_create_schema.sql`, `src/load_to_postgres.py` |
+| 0 | Setup and data audit (nulls, keys, date ranges, duplicates) | [notebook 01](notebooks/ecom-olist-01-data-audit.ipynb) |
+| 1 | ETL to a star schema (4 dimensions, 4 facts) and load into PostgreSQL | [notebook 02](notebooks/ecom-olist-02-cleaning-etl.ipynb), `sql/01_create_schema.sql`, `src/load_to_postgres.py` |
 | 2 | SQL analytics: growth, cohorts, Pareto/ABC, geography, seller scorecard | `sql/02-04_*.sql`, results in `sql/results/` |
-| 3 | EDA and statistics: delivery vs review, seasonality, Black Friday effect | notebook 03 |
-| 4 | Customer analytics: RFM, K-Means personas, repeat-purchase model, CLV | notebooks 04-05 |
-| 5 | Demand forecasting and ABC-XYZ inventory classes | notebook 06 |
-| 6 | Review NLP: sentiment, complaint themes, seller NLP scorecard | notebook 07 |
+| 3 | EDA and statistics: delivery vs review, seasonality, Black Friday effect | [notebook 03](notebooks/ecom-olist-03-eda-statistics.ipynb) |
+| 4 | Customer analytics: RFM, K-Means personas, repeat-purchase model, CLV | [notebook 04](notebooks/ecom-olist-04-rfm-segmentation.ipynb), [notebook 05](notebooks/ecom-olist-05-clv-churn-model.ipynb) |
+| 5 | Demand forecasting and ABC-XYZ inventory classes | [notebook 06](notebooks/ecom-olist-06-demand-forecasting.ipynb) |
+| 6 | Review NLP: sentiment, complaint themes, seller NLP scorecard | [notebook 07](notebooks/ecom-olist-07-review-nlp-sentiment.ipynb) |
 | 7 | BI layer (`olist_mart`, `olist_bi`) and Power BI dashboard | `src/load_outputs_to_postgres.py`, `sql/05_bi_views.sql`, `dashboards/` |
 | 8 | Streamlit app and this README | `app/`, `src/export_app_data.py` |
 
@@ -143,7 +143,7 @@ dashboards/             Power BI PBIP project + build_scripts/
 reports/                olist_dashboard.pdf, images/ (notebook figures + dashboard pages)
 sql/                    01 schema, 02-04 analysis queries, 05 BI views, results/ (query outputs)
 src/                    load_to_postgres.py, load_outputs_to_postgres.py, export_app_data.py
-notebooks/              Kaggle notebooks (01 audit ... 07 review NLP)
+notebooks/              Kaggle notebooks 01-07 (audit, ETL, EDA, RFM, CLV/repeat model, forecasting, NLP)
 data/                   raw / processed / outputs (git-ignored)
 ```
 
