@@ -1,4 +1,8 @@
-﻿# Olist E-Commerce Analytics: customers, demand and reviews
+# Olist E-Commerce Analytics: customers, demand and reviews
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://olist-ecommerce-analytics-kunal.streamlit.app)
+
+**Live demo:** [olist-ecommerce-analytics-kunal.streamlit.app](https://olist-ecommerce-analytics-kunal.streamlit.app)
 
 An end-to-end analytics project on the [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): about 99k orders from 96k customers on a Brazilian marketplace, Jan 2017 to Aug 2018. It covers a warehouse, SQL, statistics, machine learning and NLP, and ends in a Power BI dashboard and a Streamlit app.
 
@@ -118,7 +122,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-**Streamlit app only (no database needed):**
+**Streamlit app only (no database needed).** You can also use the [hosted version](https://olist-ecommerce-analytics-kunal.streamlit.app).
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
