@@ -15,8 +15,9 @@ data/outputs/
 models/*
 !models/.gitkeep
 
-# Power BI: the .pbix is a 48 MB binary; the .pbip project is the source
+# Power BI: only the finished dashboard .pbix is committed; the .pbip project is the editable source
 *.pbix
+!dashboards/olist_dashboard.pbix
 dashboards/**/.pbi/cache.abf
 dashboards/**/.pbi/localSettings.json
 

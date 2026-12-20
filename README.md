@@ -99,7 +99,7 @@ The dashboard is saved as a **PBIP project**: a TMDL semantic model and a PBIR r
 - `build_report.py`: the pages and visuals.
 - `check_refs.py`: checks that every field a visual uses exists in the model.
 
-The `.pbix` binary (48 MB) is not committed. Open `dashboards/olist_dashboard.pbip` in Power BI Desktop and click **Refresh**.
+**To explore the dashboard:** download [`dashboards/olist_dashboard.pbix`](dashboards/olist_dashboard.pbix) (48 MB) and open it in [Power BI Desktop](https://www.microsoft.com/power-bi/desktop) (free, Windows). The data is already imported, so it works without a database. To edit the model or rebuild it from PostgreSQL, open `dashboards/olist_dashboard.pbip` instead and click **Refresh**.
 
 ## Streamlit app
 
